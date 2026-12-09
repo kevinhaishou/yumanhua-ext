@@ -37,19 +37,26 @@ jobs:
           set -o pipefail
           gradle assembleRelease --no-daemon --no-build-cache --rerun-tasks --stacktrace 2>&1 | tee -a build.log
 
-      - name: Upload artifact
+      - name: Upload artifacts
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: yumanhua-apk
-          path: app/build/outputs/apk/release/*.apk
+          name: extension-apks
+          path: '**/build/outputs/apk/release/*.apk'
           if-no-files-found: warn
 
-      - name: Publish apk and log back to repo
+      - name: Publish apks and log back to repo
         if: always()
         run: |
           mkdir -p out
-          cp app/build/outputs/apk/release/*.apk out/ 2>/dev/null || true
+          rm -f out/*.apk
+          for m in app manbashi; do
+            if [ -d "$m/build/outputs/apk/release" ]; then
+              for f in "$m"/build/outputs/apk/release/*.apk; do
+                [ -e "$f" ] && cp "$f" "out/${m}-$(basename "$f")"
+              done
+            fi
+          done
           cp build.log out/build.log 2>/dev/null || true
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
