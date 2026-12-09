@@ -21,7 +21,7 @@ import org.jsoup.nodes.Element
  *
  * Next.js App Router（Turbopack）站点。列表项、详情、章节、正文图片全部内嵌在
  * SSR 的 self.__next_f.push([1,"..."]) 载荷里，DOM 里没有对应的漫画节点，
- * 因此列表解析走载荷而不是 jsoup 选择器。
+ * 因此解析走载荷而不是 jsoup 选择器。
  *
  * 正文图片地址 = {baseUrl}/images/{basePath}/{pages[].f}
  * 图片无扩展名，直接返回 webp。
@@ -39,6 +39,8 @@ class ManBaShi : ParsedHttpSource() {
         .add("User-Agent", UA)
         .add("Referer", baseUrl)
         .build()
+
+    // ============================== 列表 ==============================
 
     override fun popularMangaRequest(page: Int): Request =
         GET("$baseUrl/categories?page=$page&sort=updatedAt:desc", headers())
@@ -86,6 +88,8 @@ class ManBaShi : ParsedHttpSource() {
     override fun latestUpdatesFromElement(element: Element) = throw UnsupportedOperationException()
     override fun searchMangaFromElement(element: Element) = throw UnsupportedOperationException()
 
+    // ============================== 详情 ==============================
+
     override fun mangaDetailsParse(document: Document): SManga = SManga.create().apply {
         val ld = ldJson(document)
         title = ld?.optString("name")?.takeIf { it.isNotBlank() }
@@ -114,27 +118,57 @@ class ManBaShi : ParsedHttpSource() {
             .mapNotNull { runCatching { JSONObject(it.data()) }.getOrNull() }
             .firstOrNull { it.optString("@type").contains("Comic") }
 
+    // ============================== 章节 ==============================
+
     override fun chapterListParse(response: Response): List<SChapter> {
         val doc = response.asJsoup()
-        val seen = HashSet<String>()
+        val slug = response.request.url.pathSegments.last()
+        val payload = nextPayload(doc)
         val out = ArrayList<SChapter>()
 
-        for (a in doc.select("a[href*=/chapter/]")) {
-            val href = a.attr("href")
-            val name = a.text().trim()
-            if (href.isBlank() || name == "开始阅读" || !seen.add(href)) continue
-            out.add(
-                SChapter.create().apply {
-                    setUrlWithoutDomain(href)
-                    this.name = name
-                },
-            )
+        // 详情页载荷里带完整 chapters 数组。单话本 DOM 里只有一条"开始阅读"，
+        // 走锚点会解析出 0 章，所以必须读载荷。
+        val arr = findJsonArray(payload, "chapters")
+        if (arr != null) {
+            for (i in 0 until arr.length()) {
+                val o = arr.optJSONObject(i) ?: continue
+                val id = o.optString("documentId")
+                if (id.isBlank()) continue
+                val title = o.optString("title").ifBlank { "第${i + 1}话" }
+                out.add(
+                    SChapter.create().apply {
+                        setUrlWithoutDomain("/comic/$slug/chapter/$id")
+                        name = title
+                        chapter_number = o.optInt("chapterNumber", i + 1).toFloat()
+                    },
+                )
+            }
         }
+
+        // 兜底：载荷结构变了就从锚点捞
+        if (out.isEmpty()) {
+            val seen = HashSet<String>()
+            for (a in doc.select("a[href*=/chapter/]")) {
+                val href = a.attr("href")
+                if (href.isBlank() || !seen.add(href)) continue
+                out.add(
+                    SChapter.create().apply {
+                        setUrlWithoutDomain(href)
+                        name = a.text().trim().ifBlank { "开始阅读" }
+                    },
+                )
+            }
+        }
+
+        // 站点按旧 -> 新返回，Tachiyomi 约定新 -> 旧
+        out.reverse()
         return out
     }
 
     override fun chapterListSelector() = throw UnsupportedOperationException()
     override fun chapterFromElement(element: Element) = throw UnsupportedOperationException()
+
+    // ============================== 正文图片 ==============================
 
     override fun pageListParse(document: Document): List<Page> {
         val payload = nextPayload(document)
@@ -157,6 +191,9 @@ class ManBaShi : ParsedHttpSource() {
 
     override fun imageUrlParse(document: Document) = throw UnsupportedOperationException()
 
+    // ============================== 载荷解析工具 ==============================
+
+    /** 把所有 self.__next_f.push([1,"..."]) 片段反转义后拼成一条字符串 */
     private fun nextPayload(document: Document): String {
         val sb = StringBuilder()
         for (s in document.select("script")) {
@@ -169,6 +206,7 @@ class ManBaShi : ParsedHttpSource() {
         return sb.toString()
     }
 
+    /** RSC 载荷转义还原；\/ 必须还原成 /，否则路径匹配不到 */
     private fun unescape(s: String): String = s
         .replace("\\\\", "\u0001")
         .replace("\\\"", "\"")
@@ -179,6 +217,7 @@ class ManBaShi : ParsedHttpSource() {
     private fun findJsonString(payload: String, key: String): String? =
         Regex("\"$key\":\"([^\"]+)\"").find(payload)?.groupValues?.get(1)
 
+    /** 按括号配对切出 key 对应的 JSON 数组，忽略字符串内部的括号 */
     private fun findJsonArray(payload: String, key: String): JSONArray? {
         val at = payload.indexOf("\"$key\":[")
         if (at < 0) return null
@@ -221,6 +260,7 @@ class ManBaShi : ParsedHttpSource() {
 
         private val PUSH_REGEX = Regex("""__next_f\.push\(\[1,"([\s\S]*?)"\]\)""")
 
+        /** 列表项：href + 封面 + alt(标题) */
         private val ITEM_REGEX = Regex(
             """\{"href":"(/comic/MBS\d+)","scroll":true.*?"src":"(https://t\.mbs0\.top/[^"]+)","alt":"([^"]*)"""",
         )
