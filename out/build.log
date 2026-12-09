@@ -3,9 +3,9 @@ Daemon will be stopped at the end of the build
 > Task :app:clean UP-TO-DATE
 > Task :libstub:clean UP-TO-DATE
 > Task :manbashi:clean UP-TO-DATE
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796791672070.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796792802865.json
 
-BUILD SUCCESSFUL in 9s
+BUILD SUCCESSFUL in 10s
 3 actionable tasks: 3 up-to-date
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.7/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
@@ -29,22 +29,22 @@ Daemon will be stopped at the end of the build
 > Task :libstub:preReleaseBuild UP-TO-DATE
 > Task :libstub:generateReleaseResValues
 > Task :libstub:generateReleaseResources
-> Task :app:processReleaseManifestForPackage
 > Task :libstub:packageReleaseResources
+> Task :app:processReleaseManifestForPackage
 > Task :libstub:parseReleaseLocalResources
 > Task :libstub:javaPreCompileRelease
 > Task :app:javaPreCompileRelease
-> Task :libstub:generateReleaseRFile
 > Task :app:extractProguardFiles
-> Task :app:processReleaseResources
 > Task :libstub:extractProguardFiles
+> Task :libstub:generateReleaseRFile
 > Task :libstub:prepareLintJarForPublish
 > Task :libstub:processReleaseManifest
+> Task :app:processReleaseResources
 > Task :libstub:mergeReleaseJniLibFolders
 > Task :libstub:mergeReleaseNativeLibs NO-SOURCE
 > Task :libstub:stripReleaseDebugSymbols NO-SOURCE
-> Task :libstub:extractDeepLinksForAarRelease
 > Task :libstub:copyReleaseJniLibsProjectAndLocalJars
+> Task :libstub:extractDeepLinksForAarRelease
 > Task :libstub:mergeReleaseShaders
 > Task :libstub:compileReleaseShaders NO-SOURCE
 > Task :libstub:generateReleaseAssets UP-TO-DATE
@@ -52,8 +52,8 @@ Daemon will be stopped at the end of the build
 > Task :libstub:prepareReleaseArtProfile
 > Task :libstub:writeReleaseLintModelMetadata
 > Task :app:mergeReleaseJniLibFolders
-> Task :libstub:writeReleaseAarMetadata
 > Task :app:mergeReleaseNativeLibs NO-SOURCE
+> Task :libstub:writeReleaseAarMetadata
 > Task :app:stripReleaseDebugSymbols NO-SOURCE
 > Task :app:extractReleaseNativeSymbolTables NO-SOURCE
 > Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
@@ -68,8 +68,8 @@ Daemon will be stopped at the end of the build
 > Task :app:compressReleaseAssets
 > Task :app:extractReleaseVersionControlInfo
 > Task :app:collectReleaseDependencies
-> Task :app:optimizeReleaseResources
 > Task :app:sdkReleaseDependencyData
+> Task :app:optimizeReleaseResources
 > Task :app:writeReleaseAppMetadata
 > Task :app:writeReleaseSigningConfigVersions
 > Task :libstub:mapReleaseSourceSetPaths
@@ -78,20 +78,20 @@ Daemon will be stopped at the end of the build
 > Task :manbashi:checkKotlinGradlePluginConfigurationErrors
 > Task :manbashi:preBuild UP-TO-DATE
 > Task :manbashi:preReleaseBuild UP-TO-DATE
-> Task :libstub:verifyReleaseResources
 > Task :manbashi:checkReleaseAarMetadata
+> Task :libstub:verifyReleaseResources
 > Task :manbashi:generateReleaseResValues
 > Task :manbashi:mapReleaseSourceSetPaths
 > Task :manbashi:generateReleaseResources
 > Task :manbashi:mergeReleaseResources
 > Task :manbashi:packageReleaseResources
 > Task :manbashi:createReleaseCompatibleScreenManifests
-> Task :manbashi:extractDeepLinksRelease
 > Task :manbashi:parseReleaseLocalResources
+> Task :manbashi:extractDeepLinksRelease
 > Task :manbashi:processReleaseMainManifest
 > Task :manbashi:processReleaseManifest
-> Task :manbashi:javaPreCompileRelease
 > Task :manbashi:processReleaseManifestForPackage
+> Task :manbashi:javaPreCompileRelease
 > Task :manbashi:extractProguardFiles
 > Task :manbashi:mergeReleaseJniLibFolders
 > Task :manbashi:mergeReleaseNativeLibs NO-SOURCE
@@ -113,9 +113,9 @@ Daemon will be stopped at the end of the build
 > Task :manbashi:extractReleaseVersionControlInfo
 > Task :manbashi:collectReleaseDependencies
 > Task :manbashi:sdkReleaseDependencyData
-> Task :manbashi:optimizeReleaseResources
 > Task :manbashi:writeReleaseAppMetadata
 > Task :manbashi:writeReleaseSigningConfigVersions
+> Task :manbashi:optimizeReleaseResources
 
 > Task :libstub:compileReleaseKotlin
 w: file:///home/runner/work/yumanhua-ext/yumanhua-ext/vendor/extlib/library/src/main/java/eu/kanade/tachiyomi/network/JavaScriptEngine.kt:8:24 Parameter 'context' is never used
@@ -170,28 +170,28 @@ w: file:///home/runner/work/yumanhua-ext/yumanhua-ext/app/src/main/java/eu/kanad
 > Task :manbashi:compileReleaseJavaWithJavac NO-SOURCE
 > Task :manbashi:generateReleaseLintVitalReportModel
 > Task :app:mergeReleaseJavaResource
-> Task :app:mergeDexRelease
 > Task :manbashi:dexBuilderRelease
-> Task :app:compileReleaseArtProfile
 > Task :manbashi:mergeReleaseGlobalSynthetics
+> Task :app:mergeDexRelease
+> Task :manbashi:processReleaseJavaRes
+> Task :app:compileReleaseArtProfile
 > Task :app:packageRelease
 > Task :app:createReleaseApkListingFileRedirect
-> Task :manbashi:processReleaseJavaRes
-> Task :manbashi:mergeReleaseJavaResource
 > Task :manbashi:mergeDexRelease
 > Task :manbashi:compileReleaseArtProfile
+> Task :manbashi:mergeReleaseJavaResource
 > Task :manbashi:packageRelease
 > Task :manbashi:createReleaseApkListingFileRedirect
 > Task :libstub:lintVitalAnalyzeRelease
-> Task :manbashi:lintVitalAnalyzeRelease
 > Task :app:lintVitalAnalyzeRelease
+> Task :manbashi:lintVitalAnalyzeRelease
 > Task :manbashi:lintVitalReportRelease
 > Task :manbashi:lintVitalRelease
 > Task :manbashi:assembleRelease
 > Task :app:lintVitalReportRelease
 > Task :app:lintVitalRelease
 > Task :app:assembleRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1796791680493.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1796792811370.json
 
-BUILD SUCCESSFUL in 31s
+BUILD SUCCESSFUL in 32s
 127 actionable tasks: 127 executed
