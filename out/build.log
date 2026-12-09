@@ -3,9 +3,9 @@ Daemon will be stopped at the end of the build
 > Task :app:clean UP-TO-DATE
 > Task :libstub:clean UP-TO-DATE
 > Task :manbashi:clean UP-TO-DATE
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796792802865.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796799635033.json
 
-BUILD SUCCESSFUL in 10s
+BUILD SUCCESSFUL in 7s
 3 actionable tasks: 3 up-to-date
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.7/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
@@ -28,32 +28,32 @@ Daemon will be stopped at the end of the build
 > Task :libstub:preBuild UP-TO-DATE
 > Task :libstub:preReleaseBuild UP-TO-DATE
 > Task :libstub:generateReleaseResValues
+> Task :app:processReleaseManifestForPackage
 > Task :libstub:generateReleaseResources
 > Task :libstub:packageReleaseResources
-> Task :app:processReleaseManifestForPackage
 > Task :libstub:parseReleaseLocalResources
-> Task :libstub:javaPreCompileRelease
 > Task :app:javaPreCompileRelease
+> Task :libstub:javaPreCompileRelease
 > Task :app:extractProguardFiles
 > Task :libstub:extractProguardFiles
 > Task :libstub:generateReleaseRFile
-> Task :libstub:prepareLintJarForPublish
 > Task :libstub:processReleaseManifest
 > Task :app:processReleaseResources
+> Task :libstub:prepareLintJarForPublish
 > Task :libstub:mergeReleaseJniLibFolders
 > Task :libstub:mergeReleaseNativeLibs NO-SOURCE
 > Task :libstub:stripReleaseDebugSymbols NO-SOURCE
-> Task :libstub:copyReleaseJniLibsProjectAndLocalJars
 > Task :libstub:extractDeepLinksForAarRelease
+> Task :libstub:copyReleaseJniLibsProjectAndLocalJars
 > Task :libstub:mergeReleaseShaders
 > Task :libstub:compileReleaseShaders NO-SOURCE
 > Task :libstub:generateReleaseAssets UP-TO-DATE
 > Task :libstub:packageReleaseAssets
 > Task :libstub:prepareReleaseArtProfile
 > Task :libstub:writeReleaseLintModelMetadata
+> Task :libstub:writeReleaseAarMetadata
 > Task :app:mergeReleaseJniLibFolders
 > Task :app:mergeReleaseNativeLibs NO-SOURCE
-> Task :libstub:writeReleaseAarMetadata
 > Task :app:stripReleaseDebugSymbols NO-SOURCE
 > Task :app:extractReleaseNativeSymbolTables NO-SOURCE
 > Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
@@ -69,17 +69,17 @@ Daemon will be stopped at the end of the build
 > Task :app:extractReleaseVersionControlInfo
 > Task :app:collectReleaseDependencies
 > Task :app:sdkReleaseDependencyData
-> Task :app:optimizeReleaseResources
 > Task :app:writeReleaseAppMetadata
 > Task :app:writeReleaseSigningConfigVersions
+> Task :app:optimizeReleaseResources
 > Task :libstub:mapReleaseSourceSetPaths
 > Task :libstub:mergeReleaseResources
 > Task :manbashi:buildKotlinToolingMetadata
 > Task :manbashi:checkKotlinGradlePluginConfigurationErrors
 > Task :manbashi:preBuild UP-TO-DATE
 > Task :manbashi:preReleaseBuild UP-TO-DATE
-> Task :manbashi:checkReleaseAarMetadata
 > Task :libstub:verifyReleaseResources
+> Task :manbashi:checkReleaseAarMetadata
 > Task :manbashi:generateReleaseResValues
 > Task :manbashi:mapReleaseSourceSetPaths
 > Task :manbashi:generateReleaseResources
@@ -112,10 +112,10 @@ Daemon will be stopped at the end of the build
 > Task :manbashi:compressReleaseAssets
 > Task :manbashi:extractReleaseVersionControlInfo
 > Task :manbashi:collectReleaseDependencies
+> Task :manbashi:optimizeReleaseResources
 > Task :manbashi:sdkReleaseDependencyData
 > Task :manbashi:writeReleaseAppMetadata
 > Task :manbashi:writeReleaseSigningConfigVersions
-> Task :manbashi:optimizeReleaseResources
 
 > Task :libstub:compileReleaseKotlin
 w: file:///home/runner/work/yumanhua-ext/yumanhua-ext/vendor/extlib/library/src/main/java/eu/kanade/tachiyomi/network/JavaScriptEngine.kt:8:24 Parameter 'context' is never used
@@ -142,8 +142,8 @@ w: file:///home/runner/work/yumanhua-ext/yumanhua-ext/vendor/extlib/library/src/
 
 > Task :libstub:compileReleaseJavaWithJavac
 > Task :libstub:bundleLibRuntimeToJarRelease
-> Task :libstub:bundleLibCompileToJarRelease
 > Task :libstub:processReleaseJavaRes
+> Task :libstub:bundleLibCompileToJarRelease
 > Task :libstub:createFullJarRelease
 > Task :libstub:generateReleaseLintModel
 > Task :libstub:extractReleaseAnnotations
@@ -162,8 +162,8 @@ w: file:///home/runner/work/yumanhua-ext/yumanhua-ext/app/src/main/java/eu/kanad
 w: file:///home/runner/work/yumanhua-ext/yumanhua-ext/app/src/main/java/eu/kanade/tachiyomi/extension/zh/yumanhua/YuManHua.kt:212:43 Unnecessary non-null assertion (!!) on a non-null receiver of type ResponseBody
 
 > Task :app:compileReleaseJavaWithJavac NO-SOURCE
-> Task :app:generateReleaseLintVitalReportModel
 > Task :manbashi:compileReleaseKotlin
+> Task :app:generateReleaseLintVitalReportModel
 > Task :app:dexBuilderRelease
 > Task :app:mergeReleaseGlobalSynthetics
 > Task :app:processReleaseJavaRes
@@ -176,22 +176,22 @@ w: file:///home/runner/work/yumanhua-ext/yumanhua-ext/app/src/main/java/eu/kanad
 > Task :manbashi:processReleaseJavaRes
 > Task :app:compileReleaseArtProfile
 > Task :app:packageRelease
-> Task :app:createReleaseApkListingFileRedirect
 > Task :manbashi:mergeDexRelease
+> Task :app:createReleaseApkListingFileRedirect
 > Task :manbashi:compileReleaseArtProfile
 > Task :manbashi:mergeReleaseJavaResource
 > Task :manbashi:packageRelease
 > Task :manbashi:createReleaseApkListingFileRedirect
 > Task :libstub:lintVitalAnalyzeRelease
-> Task :app:lintVitalAnalyzeRelease
 > Task :manbashi:lintVitalAnalyzeRelease
+> Task :app:lintVitalAnalyzeRelease
 > Task :manbashi:lintVitalReportRelease
 > Task :manbashi:lintVitalRelease
 > Task :manbashi:assembleRelease
 > Task :app:lintVitalReportRelease
 > Task :app:lintVitalRelease
 > Task :app:assembleRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1796792811370.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1796799641969.json
 
-BUILD SUCCESSFUL in 32s
+BUILD SUCCESSFUL in 28s
 127 actionable tasks: 127 executed
