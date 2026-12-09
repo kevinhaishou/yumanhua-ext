@@ -1,21 +1,11 @@
-
-Welcome to Gradle 8.7!
-
-Here are the highlights of this release:
- - Compiling and testing with Java 22
- - Cacheable Groovy script compilation
- - New methods in lazy collection properties
-
-For more details see https://docs.gradle.org/8.7/release-notes.html
-
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.7/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
 > Task :app:clean UP-TO-DATE
 > Task :libstub:clean UP-TO-DATE
 > Task :manbashi:clean UP-TO-DATE
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796791484667.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796791672070.json
 
-BUILD SUCCESSFUL in 58s
+BUILD SUCCESSFUL in 9s
 3 actionable tasks: 3 up-to-date
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.7/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
@@ -39,22 +29,22 @@ Daemon will be stopped at the end of the build
 > Task :libstub:preReleaseBuild UP-TO-DATE
 > Task :libstub:generateReleaseResValues
 > Task :libstub:generateReleaseResources
+> Task :app:processReleaseManifestForPackage
 > Task :libstub:packageReleaseResources
 > Task :libstub:parseReleaseLocalResources
-> Task :app:processReleaseManifestForPackage
 > Task :libstub:javaPreCompileRelease
 > Task :app:javaPreCompileRelease
-> Task :app:extractProguardFiles
-> Task :libstub:extractProguardFiles
 > Task :libstub:generateReleaseRFile
+> Task :app:extractProguardFiles
+> Task :app:processReleaseResources
+> Task :libstub:extractProguardFiles
 > Task :libstub:prepareLintJarForPublish
 > Task :libstub:processReleaseManifest
-> Task :app:processReleaseResources
 > Task :libstub:mergeReleaseJniLibFolders
 > Task :libstub:mergeReleaseNativeLibs NO-SOURCE
 > Task :libstub:stripReleaseDebugSymbols NO-SOURCE
-> Task :libstub:copyReleaseJniLibsProjectAndLocalJars
 > Task :libstub:extractDeepLinksForAarRelease
+> Task :libstub:copyReleaseJniLibsProjectAndLocalJars
 > Task :libstub:mergeReleaseShaders
 > Task :libstub:compileReleaseShaders NO-SOURCE
 > Task :libstub:generateReleaseAssets UP-TO-DATE
@@ -70,6 +60,62 @@ Daemon will be stopped at the end of the build
 > Task :app:checkReleaseDuplicateClasses
 > Task :app:desugarReleaseFileDependencies
 > Task :app:mergeReleaseStartupProfile
+> Task :app:mergeReleaseArtProfile
+> Task :app:mergeReleaseShaders
+> Task :app:compileReleaseShaders NO-SOURCE
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseAssets
+> Task :app:compressReleaseAssets
+> Task :app:extractReleaseVersionControlInfo
+> Task :app:collectReleaseDependencies
+> Task :app:optimizeReleaseResources
+> Task :app:sdkReleaseDependencyData
+> Task :app:writeReleaseAppMetadata
+> Task :app:writeReleaseSigningConfigVersions
+> Task :libstub:mapReleaseSourceSetPaths
+> Task :libstub:mergeReleaseResources
+> Task :manbashi:buildKotlinToolingMetadata
+> Task :manbashi:checkKotlinGradlePluginConfigurationErrors
+> Task :manbashi:preBuild UP-TO-DATE
+> Task :manbashi:preReleaseBuild UP-TO-DATE
+> Task :libstub:verifyReleaseResources
+> Task :manbashi:checkReleaseAarMetadata
+> Task :manbashi:generateReleaseResValues
+> Task :manbashi:mapReleaseSourceSetPaths
+> Task :manbashi:generateReleaseResources
+> Task :manbashi:mergeReleaseResources
+> Task :manbashi:packageReleaseResources
+> Task :manbashi:createReleaseCompatibleScreenManifests
+> Task :manbashi:extractDeepLinksRelease
+> Task :manbashi:parseReleaseLocalResources
+> Task :manbashi:processReleaseMainManifest
+> Task :manbashi:processReleaseManifest
+> Task :manbashi:javaPreCompileRelease
+> Task :manbashi:processReleaseManifestForPackage
+> Task :manbashi:extractProguardFiles
+> Task :manbashi:mergeReleaseJniLibFolders
+> Task :manbashi:mergeReleaseNativeLibs NO-SOURCE
+> Task :manbashi:stripReleaseDebugSymbols NO-SOURCE
+> Task :manbashi:extractReleaseNativeSymbolTables NO-SOURCE
+> Task :manbashi:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :manbashi:checkReleaseDuplicateClasses
+> Task :manbashi:processReleaseResources
+> Task :manbashi:desugarReleaseFileDependencies
+> Task :manbashi:mergeReleaseStartupProfile
+> Task :manbashi:mergeReleaseArtProfile
+> Task :manbashi:mergeExtDexRelease
+> Task :app:mergeExtDexRelease
+> Task :manbashi:mergeReleaseShaders
+> Task :manbashi:compileReleaseShaders NO-SOURCE
+> Task :manbashi:generateReleaseAssets UP-TO-DATE
+> Task :manbashi:mergeReleaseAssets
+> Task :manbashi:compressReleaseAssets
+> Task :manbashi:extractReleaseVersionControlInfo
+> Task :manbashi:collectReleaseDependencies
+> Task :manbashi:sdkReleaseDependencyData
+> Task :manbashi:optimizeReleaseResources
+> Task :manbashi:writeReleaseAppMetadata
+> Task :manbashi:writeReleaseSigningConfigVersions
 
 > Task :libstub:compileReleaseKotlin
 w: file:///home/runner/work/yumanhua-ext/yumanhua-ext/vendor/extlib/library/src/main/java/eu/kanade/tachiyomi/network/JavaScriptEngine.kt:8:24 Parameter 'context' is never used
@@ -94,98 +140,42 @@ w: file:///home/runner/work/yumanhua-ext/yumanhua-ext/vendor/extlib/library/src/
 w: file:///home/runner/work/yumanhua-ext/yumanhua-ext/vendor/extlib/library/src/main/java/eu/kanade/tachiyomi/network/interceptor/SpecificHostRateLimitInterceptor.kt:26:5 Parameter 'unit' is never used
 w: file:///home/runner/work/yumanhua-ext/yumanhua-ext/vendor/extlib/library/src/main/java/eu/kanade/tachiyomi/util/JsoupExtensions.kt:10:22 Parameter 'html' is never used
 
-> Task :app:mergeExtDexRelease
 > Task :libstub:compileReleaseJavaWithJavac
 > Task :libstub:bundleLibRuntimeToJarRelease
 > Task :libstub:bundleLibCompileToJarRelease
 > Task :libstub:processReleaseJavaRes
 > Task :libstub:createFullJarRelease
 > Task :libstub:generateReleaseLintModel
+> Task :libstub:extractReleaseAnnotations
+> Task :libstub:mergeReleaseGeneratedProguardFiles
+> Task :libstub:mergeReleaseConsumerProguardFiles
+> Task :libstub:generateReleaseLintVitalModel
+> Task :libstub:mergeReleaseJavaResource
+> Task :libstub:syncReleaseLibJars
+> Task :libstub:bundleReleaseLocalLintAar
+> Task :libstub:bundleReleaseAar
+> Task :libstub:assembleRelease
 
 > Task :app:compileReleaseKotlin
 w: file:///home/runner/work/yumanhua-ext/yumanhua-ext/app/src/main/java/eu/kanade/tachiyomi/extension/zh/yumanhua/YuManHua.kt:110:43 Unnecessary non-null assertion (!!) on a non-null receiver of type ResponseBody
 w: file:///home/runner/work/yumanhua-ext/yumanhua-ext/app/src/main/java/eu/kanade/tachiyomi/extension/zh/yumanhua/YuManHua.kt:139:66 'toInt(): Int' is deprecated. Conversion of Char to Number is deprecated. Use Char.code property instead.
 w: file:///home/runner/work/yumanhua-ext/yumanhua-ext/app/src/main/java/eu/kanade/tachiyomi/extension/zh/yumanhua/YuManHua.kt:212:43 Unnecessary non-null assertion (!!) on a non-null receiver of type ResponseBody
 
-> Task :libstub:extractReleaseAnnotations
 > Task :app:compileReleaseJavaWithJavac NO-SOURCE
 > Task :app:generateReleaseLintVitalReportModel
-> Task :libstub:mergeReleaseGeneratedProguardFiles
-> Task :libstub:mergeReleaseConsumerProguardFiles
-> Task :libstub:generateReleaseLintVitalModel
-> Task :libstub:mergeReleaseJavaResource
-> Task :app:dexBuilderRelease
-> Task :libstub:syncReleaseLibJars
-> Task :libstub:bundleReleaseLocalLintAar
-> Task :app:mergeReleaseArtProfile
-> Task :app:mergeReleaseGlobalSynthetics
-> Task :app:mergeReleaseShaders
-> Task :app:compileReleaseShaders NO-SOURCE
-> Task :app:generateReleaseAssets UP-TO-DATE
-> Task :app:mergeReleaseAssets
-> Task :app:compressReleaseAssets
-> Task :app:extractReleaseVersionControlInfo
-> Task :app:processReleaseJavaRes
-> Task :app:mergeReleaseJavaResource
-> Task :app:collectReleaseDependencies
-> Task :app:sdkReleaseDependencyData
-> Task :app:optimizeReleaseResources
-> Task :app:writeReleaseAppMetadata
-> Task :app:writeReleaseSigningConfigVersions
-> Task :libstub:bundleReleaseAar
-> Task :libstub:mapReleaseSourceSetPaths
-> Task :libstub:mergeReleaseResources
-> Task :manbashi:buildKotlinToolingMetadata
-> Task :manbashi:checkKotlinGradlePluginConfigurationErrors
-> Task :manbashi:preBuild UP-TO-DATE
-> Task :manbashi:preReleaseBuild UP-TO-DATE
-> Task :app:mergeDexRelease
-> Task :manbashi:checkReleaseAarMetadata
-> Task :app:compileReleaseArtProfile
-> Task :manbashi:generateReleaseResValues
-> Task :manbashi:mapReleaseSourceSetPaths
-> Task :manbashi:generateReleaseResources
-> Task :manbashi:mergeReleaseResources
-> Task :manbashi:packageReleaseResources
-> Task :libstub:verifyReleaseResources
-> Task :libstub:assembleRelease
-> Task :manbashi:createReleaseCompatibleScreenManifests
-> Task :manbashi:parseReleaseLocalResources
-> Task :manbashi:extractDeepLinksRelease
-> Task :manbashi:processReleaseMainManifest
-> Task :manbashi:processReleaseManifest
-> Task :manbashi:processReleaseManifestForPackage
-> Task :manbashi:javaPreCompileRelease
-> Task :manbashi:extractProguardFiles
-> Task :manbashi:mergeReleaseJniLibFolders
-> Task :manbashi:mergeReleaseNativeLibs NO-SOURCE
-> Task :app:packageRelease
-> Task :app:createReleaseApkListingFileRedirect
-> Task :manbashi:stripReleaseDebugSymbols NO-SOURCE
-> Task :manbashi:extractReleaseNativeSymbolTables NO-SOURCE
-> Task :manbashi:mergeReleaseNativeDebugMetadata NO-SOURCE
-> Task :manbashi:checkReleaseDuplicateClasses
-> Task :manbashi:desugarReleaseFileDependencies
-> Task :manbashi:mergeReleaseStartupProfile
-> Task :manbashi:mergeReleaseArtProfile
-> Task :manbashi:processReleaseResources
-> Task :manbashi:mergeReleaseShaders
-> Task :manbashi:compileReleaseShaders NO-SOURCE
-> Task :manbashi:generateReleaseAssets UP-TO-DATE
-> Task :manbashi:mergeReleaseAssets
-> Task :manbashi:compressReleaseAssets
-> Task :manbashi:extractReleaseVersionControlInfo
-> Task :manbashi:mergeExtDexRelease
-> Task :manbashi:collectReleaseDependencies
-> Task :manbashi:sdkReleaseDependencyData
-> Task :manbashi:writeReleaseAppMetadata
-> Task :manbashi:writeReleaseSigningConfigVersions
-> Task :manbashi:optimizeReleaseResources
 > Task :manbashi:compileReleaseKotlin
+> Task :app:dexBuilderRelease
+> Task :app:mergeReleaseGlobalSynthetics
+> Task :app:processReleaseJavaRes
 > Task :manbashi:compileReleaseJavaWithJavac NO-SOURCE
 > Task :manbashi:generateReleaseLintVitalReportModel
+> Task :app:mergeReleaseJavaResource
+> Task :app:mergeDexRelease
 > Task :manbashi:dexBuilderRelease
+> Task :app:compileReleaseArtProfile
 > Task :manbashi:mergeReleaseGlobalSynthetics
+> Task :app:packageRelease
+> Task :app:createReleaseApkListingFileRedirect
 > Task :manbashi:processReleaseJavaRes
 > Task :manbashi:mergeReleaseJavaResource
 > Task :manbashi:mergeDexRelease
@@ -194,14 +184,14 @@ w: file:///home/runner/work/yumanhua-ext/yumanhua-ext/app/src/main/java/eu/kanad
 > Task :manbashi:createReleaseApkListingFileRedirect
 > Task :libstub:lintVitalAnalyzeRelease
 > Task :manbashi:lintVitalAnalyzeRelease
+> Task :app:lintVitalAnalyzeRelease
 > Task :manbashi:lintVitalReportRelease
 > Task :manbashi:lintVitalRelease
 > Task :manbashi:assembleRelease
-> Task :app:lintVitalAnalyzeRelease
 > Task :app:lintVitalReportRelease
 > Task :app:lintVitalRelease
 > Task :app:assembleRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1796791541046.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1796791680493.json
 
-BUILD SUCCESSFUL in 1m 1s
+BUILD SUCCESSFUL in 31s
 127 actionable tasks: 127 executed
