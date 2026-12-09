@@ -24,7 +24,7 @@ import org.jsoup.nodes.Element
  * 因此解析走载荷而不是 jsoup 选择器。
  *
  * 正文图片地址 = {baseUrl}/images/{basePath}/{pages[].f}
- * 图片无扩展名，直接返回 webp。
+ * 图片无扩展名，直接返回 webp；CDN 强制校验 Referer。
  */
 class ManBaShi : ParsedHttpSource() {
 
@@ -190,6 +190,15 @@ class ManBaShi : ParsedHttpSource() {
     }
 
     override fun imageUrlParse(document: Document) = throw UnsupportedOperationException()
+
+    /**
+     * 图片 CDN 校验 Referer：裸请求 403，带 Referer 才 200。
+     * 不覆写这里 Tachiyomi 会用默认请求头，正文全部加载失败。
+     */
+    override fun imageRequest(page: Page): Request {
+        val url = page.imageUrl?.takeIf { it.isNotBlank() } ?: page.url
+        return GET(url, headers())
+    }
 
     // ============================== 载荷解析工具 ==============================
 
