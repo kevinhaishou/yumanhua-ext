@@ -12,6 +12,7 @@ dependencyResolutionManagement {
         maven("https://jitpack.io")
     }
 }
-rootProject.name = "yumanhua-extension"
+rootProject.name = "extensions"
 include(":app")
+include(":manbashi")
 include(":libstub")
